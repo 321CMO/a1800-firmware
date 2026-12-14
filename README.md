@@ -57,6 +57,32 @@ Actions 跑完后，在该次运行页面底部 **Artifacts** 下载 `a1800-firm
 | `...-squashfs-sysupgrade.bin` | 系统内升级（保留配置） |
 | `...-squashfs-factory.bin` 或 `.itb` | U-Boot Web 界面刷（全新安装） |
 
+## 默认登录
+
+| 入口 | 用户名 | 密码 | 端口 | 访问范围 |
+|---|---|---|---|---|
+| **SSH** | `root` | `root` | `22222` | 所有接口 |
+| **LuCI** | `root` | `root` | `80` | 仅 LAN（192.168.2.1） |
+
+**这是通用镜像的临时凭据，刷完请立即改**：
+
+```bash
+passwd          # 改 root 密码，LuCI 同步生效
+```
+
+密码以 **SHA-512 crypt 哈希**形式写在 `files/etc/uci-defaults/98-rootpass`，仓库里**不含明文**。
+
+要换默认密码：
+
+```bash
+# 生成新哈希
+python3 -c "from passlib.hash import sha512_crypt; print(sha512_crypt.using(rounds=5000, salt_size=16).hash('新密码'))"
+# 或
+openssl passwd -6 '新密码'
+
+# 替换 scripts/diy.sh 里 HASH= 那一行
+```
+
 ## 改固件内容
 
 **只改 `scripts/diy.sh`**：
