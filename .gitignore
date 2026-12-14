@@ -1,0 +1,4 @@
+openwrt/
+bin/
+*.log
+.DS_Store
